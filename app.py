@@ -251,7 +251,7 @@ def analyze():
         if not text:
             return jsonify({'error': 'Please provide text'}), 400
         
-        from train_model_advanced import AdvancedTextPreprocessor
+        from train_model import AdvancedTextPreprocessor
         preprocessor = AdvancedTextPreprocessor()
         
         features = preprocessor.extract_linguistic_features(text)
@@ -291,22 +291,11 @@ def list_models():
     """List available models and their status"""
     models = []
     
-    # Check basic model
     if os.path.exists('model.json'):
         models.append({
-            'name': 'Basic TF-IDF + SGD',
+            'name': 'TF-IDF soft-voting ensemble (SGD + Logistic Regression)',
             'file': 'model.json',
             'status': 'available',
-            'security': 'json_only_no_pickle'
-        })
-    
-    # Check advanced model
-    if os.path.exists('model.json'):
-        models.append({
-            'name': 'Advanced Ensemble',
-            'file': 'model.json',
-            'status': 'available',
-            'features': ['explainability', 'calibration', 'linguistic_analysis'],
             'security': 'json_only_no_pickle'
         })
     
