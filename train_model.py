@@ -51,9 +51,14 @@ from nltk.tokenize import word_tokenize, sent_tokenize
 warnings.filterwarnings('ignore')
 
 # Download required NLTK data
+# Vercel's filesystem is read-only except /tmp
+NLTK_DIR = '/tmp/nltk_data' if os.environ.get('VERCEL') else None
+if NLTK_DIR:
+    nltk.data.path.append(NLTK_DIR)
+
 for resource in ['stopwords', 'punkt', 'punkt_tab', 'wordnet', 'averaged_perceptron_tagger', 'averaged_perceptron_tagger_eng']:
     try:
-        nltk.download(resource, quiet=True)
+        nltk.download(resource, quiet=True, download_dir=NLTK_DIR)
     except Exception:
         pass
 
